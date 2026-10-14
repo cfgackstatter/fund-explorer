@@ -14,11 +14,11 @@ help:
 
 venv:
 	python3 -m venv $(VENV)
-	$(PIP) install -U pip
+	$(PYTHON) -m pip install -U pip
 	@echo "Created $(VENV). Run: make install"
 
 install: $(VENV)/bin/python
-	$(PIP) install -r requirements.txt
+	$(PYTHON) -m pip install -r requirements.txt
 
 $(VENV)/bin/python:
 	$(MAKE) venv
