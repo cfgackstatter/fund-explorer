@@ -20,8 +20,7 @@ from fund_explorer.yahoo import (
     inception_str,
 )
 
-# In-process caches (populated after "Load funds" / first benchmark pick)
-_FUNDS: pd.DataFrame = pd.DataFrame()
+# In-process price cache (populated after "Load funds" / first benchmark pick)
 _PRICES: pd.DataFrame = pd.DataFrame()
 _BENCHMARK_PRICES: pd.DataFrame = pd.DataFrame()
 
@@ -618,21 +617,20 @@ def create_app() -> Dash:
         prevent_initial_call=True,
     )
     def on_load(_n, selected):
-        global _FUNDS, _PRICES
+        global _PRICES
         ciks = [str(s["cik"]) for s in (selected or [])]
         if not ciks:
             return None, "Select at least one fund family."
 
         edgar_df = funds_for_companies(ciks)
         if edgar_df.empty:
-            _FUNDS, _PRICES = pd.DataFrame(), pd.DataFrame()
+            _PRICES = pd.DataFrame()
             return None, "No tickers found for those families."
 
         enriched = _enrich(edgar_df)
-        prices = download_prices(enriched["ticker"].tolist(), auto_adjust=True)
-        _FUNDS, _PRICES = enriched, prices
+        _PRICES = download_prices(enriched["ticker"].tolist(), auto_adjust=True)
 
-        n_px = prices.shape[1] if not prices.empty else 0
+        n_px = _PRICES.shape[1] if not _PRICES.empty else 0
         n_fam = enriched["company_name"].nunique() if "company_name" in enriched.columns else len(ciks)
         status = (
             f"Loaded {len(enriched)} share classes from {n_fam} "

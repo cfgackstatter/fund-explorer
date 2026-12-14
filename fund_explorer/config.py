@@ -1,7 +1,4 @@
 import os
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parent.parent
 
 # SEC requires a descriptive User-Agent with contact info
 EDGAR_IDENTITY = os.environ.get(

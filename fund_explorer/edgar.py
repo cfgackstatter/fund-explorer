@@ -83,7 +83,3 @@ def funds_for_companies(ciks: list[str]) -> pd.DataFrame:
             ]
         )
     return pd.DataFrame(rows).drop_duplicates(subset=["ticker"]).reset_index(drop=True)
-
-
-def is_institutional(class_name: str) -> bool:
-    return bool(_INST_RE.search(class_name or ""))

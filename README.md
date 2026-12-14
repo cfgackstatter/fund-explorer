@@ -28,7 +28,6 @@ python -m pip install -e .
 export EDGAR_IDENTITY="Your Name you@example.com"
 fund-explorer
 # equivalent: python -m fund_explorer
-# or:         python application.py
 ```
 
 `requirements.txt` lists the same pinned direct dependencies as `pyproject.toml`. Transitive packages (Flask, NumPy, PyArrow, and the rest) are installed by those pins and are not listed separately.
@@ -84,8 +83,6 @@ fund_explorer/
   edgar.py           # SEC family / series / class lookup
   yahoo.py           # Yahoo metadata + price download
   returns.py         # windows + cumulative returns
-application.py       # python application.py
-Funds.ipynb          # same pipeline, exploratory
 Makefile
 ```
 

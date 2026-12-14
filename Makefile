@@ -1,14 +1,13 @@
 PYTHON ?= ./venv/bin/python
 VENV   ?= venv
 
-.PHONY: help venv ensure-venv install run notebook clean
+.PHONY: help venv ensure-venv install run clean
 
 help:
 	@echo "Targets:"
 	@echo "  make venv       Create ./venv with the current python3"
 	@echo "  make install    Install the package (rebuilds venv after a Python upgrade)"
 	@echo "  make run        Start the Dash app"
-	@echo "  make notebook   Print how to open Funds.ipynb"
 	@echo "  make clean      Remove the virtualenv and caches"
 
 venv:
@@ -38,11 +37,6 @@ $(VENV)/.installed: pyproject.toml | ensure-venv
 run: install
 	@echo "Tip: export EDGAR_IDENTITY='Your Name you@example.com'"
 	$(PYTHON) -m fund_explorer
-
-notebook:
-	@echo "Activate the venv, then open Funds.ipynb in Jupyter/VS Code:"
-	@echo "  source venv/bin/activate"
-	@echo "  jupyter notebook Funds.ipynb   # if jupyter is installed"
 
 clean:
 	rm -rf $(VENV) *.egg-info fund_explorer.egg-info
