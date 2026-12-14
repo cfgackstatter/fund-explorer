@@ -78,6 +78,15 @@ def _unique_lowest_fee(df: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+def _star_label(value) -> str:
+    if pd.isna(value):
+        return ""
+    number = float(value)
+    if number == int(number):
+        return str(int(number))
+    return str(number)
+
+
 def _table_records(df: pd.DataFrame) -> list[dict]:
     if df.empty:
         return []
@@ -94,14 +103,9 @@ def _table_records(df: pd.DataFrame) -> list[dict]:
         "morningStarOverallRating",
         "inception",
     ]
-    view = df.copy()
-    for c in cols:
-        if c not in view.columns:
-            view[c] = ""
-    view = view[cols].fillna("")
-    view["morningStarOverallRating"] = view["morningStarOverallRating"].apply(
-        lambda x: "" if x == "" or pd.isna(x) else str(int(x)) if float(x) == int(float(x)) else str(x)
-    )
+    view = df.reindex(columns=cols)
+    view["morningStarOverallRating"] = view["morningStarOverallRating"].map(_star_label)
+    view = view.astype("string").fillna("")
     return view.to_dict("records")
 
 
