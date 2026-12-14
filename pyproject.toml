@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fund-explorer"
+version = "0.2.0"
+description = "Search SEC mutual-fund families and chart Yahoo adjusted returns."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "dash==4.5.2",
+    "plotly==7.2.0",
+    "pandas==3.1.2",
+    "yfinance==1.8.0",
+    "edgartools==6.6.0",
+]
+
+[project.scripts]
+fund-explorer = "fund_explorer.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["fund_explorer*"]
+
+[tool.setuptools.package-data]
+fund_explorer = ["assets/*"]

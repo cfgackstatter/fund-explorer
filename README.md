@@ -2,29 +2,46 @@
 
 Search mutual-fund **families** in SEC EDGAR, load share-class tickers and Yahoo Finance metadata, and chart **adjusted** cumulative returns against a few long-history ETF benchmarks.
 
+The UI is a [Dash](https://dash.plotly.com/) app (Plotly charts, no separate Node frontend).
+
 App: [http://127.0.0.1:8050](http://127.0.0.1:8050)
 
 ## Setup
 
-Python 3.10+. The SEC requires a real contact in the User-Agent.
+Python **3.12+** (developed and tested on 3.14). The SEC requires a real contact in the User-Agent.
 
 ```bash
-make venv
 make install
 export EDGAR_IDENTITY="Your Name you@example.com"
 make run
 ```
+
+`make install` creates `./venv` with the current `python3` and installs this package. If Ubuntu (or another OS upgrade) changes the system Python, the next `make install` or `make run` rebuilds the virtualenv. `make venv` always recreates it.
 
 Without Make:
 
 ```bash
 python3 -m venv venv
 source venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -U pip
+python -m pip install -e .
 export EDGAR_IDENTITY="Your Name you@example.com"
-python application.py
+fund-explorer
 # equivalent: python -m fund_explorer
+# or:         python application.py
 ```
+
+`requirements.txt` lists the same pinned direct dependencies as `pyproject.toml`. Transitive packages (Flask, NumPy, PyArrow, and the rest) are installed by those pins and are not listed separately.
+
+## Dependencies
+
+| Package | Version | Role |
+|---------|---------|------|
+| dash | 4.5.2 | UI |
+| plotly | 7.2.0 | Charts |
+| pandas | 3.1.2 | Tables |
+| yfinance | 1.8.0 | Metadata and prices |
+| edgartools | 6.6.0 | SEC fund reference data |
 
 ## Usage
 
@@ -58,16 +75,17 @@ Table filters are case-insensitive. Benchmarks are dashed overlays; prices are c
 ## Project layout
 
 ```
+pyproject.toml       # package metadata and pinned dependencies
+requirements.txt     # same direct pins, for pip install -r
 fund_explorer/
-  app.py           # Dash UI
-  assets/style.css # layout, table, chart
-  config.py        # identity, periods, theme, benchmarks
-  edgar.py         # SEC family / series / class lookup
-  yahoo.py         # Yahoo metadata + price download
-  returns.py       # windows + cumulative returns
-application.py     # entrypoint
-Funds.ipynb        # same pipeline, exploratory
-requirements.txt
+  app.py             # Dash UI
+  assets/style.css   # layout, table, chart
+  config.py          # identity, periods, theme, benchmarks
+  edgar.py           # SEC family / series / class lookup
+  yahoo.py           # Yahoo metadata + price download
+  returns.py         # windows + cumulative returns
+application.py       # python application.py
+Funds.ipynb          # same pipeline, exploratory
 Makefile
 ```
 
